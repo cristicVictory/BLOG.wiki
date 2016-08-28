@@ -121,6 +121,7 @@
       veryLongTask()
 
       上面代码的setTimeout，指定1000毫秒以后运行一个任务。但是，如果后面立即运行的任务（while(true) {}）非常耗时，
+
       过了1000毫秒还无法结束，那么被推迟运行的someTask就只有等着，等到前面的veryLongTask运行结束，才轮到它执行。
 ### setTimeout(f,0)
    setTimeout的作用是将代码推迟到指定时间执行，如果当前设定的时间为0，那么也不会立即执行
