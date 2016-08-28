@@ -4,19 +4,32 @@
  
  
 ### 微信的title修改
+
 * 解决办法：
    ` var changeWeiChatTitle = function(title,pic){`
+
         `document.title =  title;`
+
         `// hack微信等webview中无法修改标题`
+
         `var iframe = document.createElement('iframe');`
+
         `iframe.setAttribute('src', pic);`
+
         `iframe.addEventListener('load', function () {`
+
             `setTimeout(`
+
             	`function(){document.body.removeChild(iframe);`
+
             `},0);`
+
         `});`
+
         `document.body.appendChild(iframe);`
+
     `}`
+
 * 简单理解：一定要加setTimeOut,否则微信的title渲染不稳定。当iframe加入浏览器，没有setTimeOut可能立马，被remove了，
     浏览器可能还没有来得及反应，但是加了setTimeOut，就相当于给浏览器的反应时间。
 ### setTimeout 点击tap穿透的问题
