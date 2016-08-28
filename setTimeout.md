@@ -6,29 +6,29 @@
 ### 微信的title修改
 
 * 解决办法：
-   ` var changeWeiChatTitle = function(title,pic){`
+    var changeWeiChatTitle = function(title,pic){
 
-        `document.title =  title;`
+        document.title =  title;
 
-        `// hack微信等webview中无法修改标题`
+        // hack微信等webview中无法修改标题
 
-        `var iframe = document.createElement('iframe');`
+        var iframe = document.createElement('iframe');
 
-        `iframe.setAttribute('src', pic);`
+        iframe.setAttribute('src', pic);
 
-        `iframe.addEventListener('load', function () {`
+        iframe.addEventListener('load', function () {
 
-            `setTimeout(`
+            setTimeout(
 
-            	`function(){document.body.removeChild(iframe);`
+            	function(){document.body.removeChild(iframe);
 
-            `},0);`
+            },0);
 
-        `});`
+        });
 
-        `document.body.appendChild(iframe);`
+        document.body.appendChild(iframe);
 
-    `}`
+    }
 
 * 简单理解：一定要加setTimeOut,否则微信的title渲染不稳定。当iframe加入浏览器，没有setTimeOut可能立马，被remove了，
     浏览器可能还没有来得及反应，但是加了setTimeOut，就相当于给浏览器的反应时间。
@@ -90,6 +90,7 @@
             `}`
         `}`
         `setTimeout(o.y,1000);`
+
         setTimeout推迟执行的回调函数中的this
     如果被setTimeout推迟执行的回调函数是某一个对象的方法，那么该方法中的this关键字指向全部的环境，而不是定义时所在的那个对象
 
@@ -105,6 +106,7 @@
         //apply call也可以，试一下
       `  setTimeout(o.y.apply(o),1000);`
         `setTimeout(o.y.call(o),1000);`
+
         用bind修改所在的上下文环境，可以解决案例二带来的问题。
 > 说明：如果setTimeout出现没有对象等问题，可以直接调试注意当前this指代的是什么，还有当前的环境是哪个
 
@@ -116,6 +118,7 @@
    如果不到，就等下一轮的EventLoop时重新判断
       setTimeout(someTask,1000)
       veryLongTask()
+
       上面代码的setTimeout，指定1000毫秒以后运行一个任务。但是，如果后面立即运行的任务（while(true) {}）非常耗时，
       过了1000毫秒还无法结束，那么被推迟运行的someTask就只有等着，等到前面的veryLongTask运行结束，才轮到它执行。
 ### setTimeout(f,0)
