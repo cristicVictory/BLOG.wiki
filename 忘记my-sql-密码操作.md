@@ -3,7 +3,9 @@
 2.在CMD命令行窗口，进入MYSQL安装目录 比如E:\Program Files\MySQL\MySQL Server 5.0\bin 示范命令:
  
 输入 e:回车, 
-输入cd "E:\Program Files\MySQL\MySQL Server 5.0\bin" 
+
+输入cd "E:\Program Files\MySQL\MySQL Server 5.0\bin"
+ 
 注意双引号也要输入,这样就可以进入Mysql安装目录了. 
 
 3.进入mysql安全模式，即当mysql起来后，不用输入密码就能进入数据库。 
@@ -19,5 +21,7 @@ mysql> flush privileges;
 
 7.退出 
 mysql> quit 
+
 这样MYSQL超级管理员账号 ROOT已经重新设置好了，接下来 在任务管理器里结束掉 mysql-nt.exe 这个进程，重新启动MYSQL即可！（也可以直接重新启动服务器） 
+
 MYSQL重新启动后，就可以用新设置的ROOT密码登陆MYSQL了！ 
